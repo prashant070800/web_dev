@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prashant Singh — Backend &amp; AI Systems Engineer (v2)</title>
+  <meta name="description" content="Portfolio of Prashant Singh — Software Engineer specializing in scalable backend architectures, real-time voice AI, RAG pipelines, and cloud telephony." />
+  <link rel="canonical" href="https://hellops.in/v2/" />
+  <meta name="theme-color" content="#FAF7F2" />
+
+  <!-- Editorial & Technical Font Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Warm Tactile Light Palette */
+      --bg-paper: #FAF7F2;
+      --bg-surface: #F3EFE6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EAE4D7;
+
+      --ink-primary: #161514;
+      --ink-secondary: #4E4B46;
+      --ink-muted: #7C776F;
+
+      /* Human-Curated Accents */
+      --accent-terracotta: #C84B31;
+      --accent-terracotta-soft: #FBECE8;
+      --accent-sage: #235347;
+      --accent-sage-soft: #E6F0EC;
+      --accent-ochre: #B47B28;
+
+      --border-hairline: #E2DDD2;
+      --border-strong: #C9C2B2;
+
+      /* Typography */
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Layout */
+      --max-w: 1140px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle tactile paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ─── TOP NAVIGATION (Architectural Strip) ─── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      padding: 2px 8px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 99px;
+      background: var(--bg-surface);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-terracotta);
+    }
+
+    .nav-resume {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      background: var(--bg-card);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-resume:hover {
+      border-color: var(--accent-terracotta);
+      color: var(--accent-terracotta) !important;
+      background: var(--accent-terracotta-soft);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 8px 14px;
+      background: var(--ink-primary);
+      color: var(--bg-paper) !important;
+      border-radius: var(--radius-sm);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-terracotta);
+      transform: translateY(-1px);
+    }
+
+    /* ─── HERO SECTION (Editorial Split Grid) ─── */
+    .hero {
+      padding: 76px 0 64px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-sage);
+      background: var(--accent-sage-soft);
+      padding: 6px 12px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent-sage);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5vw, 4.1rem);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+      color: var(--ink-primary);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-terracotta);
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      font-size: 1.12rem;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+      max-width: 60ch;
+      margin-bottom: 36px;
+    }
+
+    .hero-lead strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-terracotta);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-terracotta);
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #b03d25;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 12px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-primary);
+      background: var(--bg-surface);
+    }
+
+    /* Right Hero Dossier Card */
+    .dossier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: 6px 6px 0px var(--bg-subtle);
+    }
+
+    .dossier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .metric-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .metric-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .metric-label {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .metric-value.highlight {
+      color: var(--accent-terracotta);
+      background: var(--accent-terracotta-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* ─── SECTION HEADERS (Indexed Editorial Style) ─── */
+    section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      margin-bottom: 48px;
+      align-items: baseline;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-terracotta);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-index::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--border-strong);
+    }
+
+    .section-title-wrap h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-title-wrap p {
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* ─── 01 / EXPERIENCE (Architectural Ledger) ─── */
+    .exp-ledger {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      padding: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .exp-row:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 24px rgba(22, 21, 20, 0.04);
+    }
+
+    .exp-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .exp-period {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .exp-company {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .exp-role {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent-terracotta);
+      margin-bottom: 10px;
+    }
+
+    .exp-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag-mono {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      color: var(--ink-secondary);
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.96rem;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+    }
+
+    .exp-bullets li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent-terracotta);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .exp-bullets li strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .exp-bullets code {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      background: var(--bg-surface);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--ink-primary);
+    }
+
+    /* ─── 02 / SELECTED SYSTEMS & PROJECTS ─── */
+    .flagship-project {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 38px;
+      margin-bottom: 28px;
+      box-shadow: 6px 6px 0px var(--bg-subtle);
+    }
+
+    .flagship-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .flagship-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .flagship-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .flagship-desc {
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    /* Interactive/Visual Architecture Diagram Box */
+    .arch-diagram {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      font-family: var(--font-mono);
+    }
+
+    .arch-diagram-title {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .arch-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .arch-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .arch-node.core {
+      border-color: var(--accent-terracotta);
+      background: var(--accent-terracotta-soft);
+    }
+
+    .arch-connector {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      line-height: 1;
+    }
+
+    /* Secondary Projects Grid */
+    .projects-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .project-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* ─── 03 / TECHNICAL SKILLS MATRIX ─── */
+    .skills-table {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .skill-col {
+      padding: 30px;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .skill-col:last-child {
+      border-right: none;
+    }
+
+    .skill-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-terracotta);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      transition: all 0.15s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--accent-terracotta);
+      background: var(--accent-terracotta-soft);
+    }
+
+    /* ─── 04 / EDUCATION & CONTACT FOOTER ─── */
+    .edu-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 28px 34px;
+    }
+
+    .edu-degree {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .edu-school {
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+    }
+
+    .edu-stats {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-align: right;
+      color: var(--ink-secondary);
+    }
+
+    footer {
+      padding: 80px 0 60px;
+      background: var(--bg-surface);
+    }
+
+    .footer-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .footer-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .email-copy-btn {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      padding: 12px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-primary);
+      transition: all 0.15s ease;
+    }
+
+    .email-copy-btn:hover {
+      border-color: var(--accent-terracotta);
+      background: var(--accent-terracotta-soft);
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+
+    .social-link {
+      padding: 10px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      transition: all 0.15s ease;
+    }
+
+    .social-link:hover {
+      background: var(--ink-primary);
+      color: var(--bg-paper) !important;
+    }
+
+    .copyright {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .section-head,
+      .exp-row,
+      .flagship-grid,
+      .projects-subgrid,
+      .skills-table {
+        grid-template-columns: 1fr;
+      }
+      .skill-col {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+      .nav-links a:not(.nav-cta):not(.nav-resume) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="container nav-bar">
+      <a href="/" class="brand">
+        <span class="brand-name">Prashant Singh</span>
+        <span class="brand-tag">hellops.in/v2</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Systems &amp; Projects</a>
+        <a href="#skills">Stack</a>
+        <a href="#education">Education</a>
+        <a href="/" class="nav-resume" title="Switch to Obsidian Dark Mode">v1 (Dark) ↗</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener" class="nav-resume">Resume ↓</a>
+        <a href="#contact" class="nav-cta">Get in Touch ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Backend Infrastructure, Distributed Telecom &amp; GenAI Systems
+          </div>
+          <h1>
+            Building resilient backends &amp; <em>low-latency</em> AI voice systems.
+          </h1>
+          <p class="hero-lead">
+            Hello, I’m <strong>Prashant Singh</strong> — a Software Engineer experienced in architecting scalable Python/Django backends, cloud telephony workflows, and production RAG &amp; real-time voice pipelines that feel effortless at scale.
+          </p>
+          <div class="hero-actions">
+            <a href="/resume.pdf" class="btn-primary" target="_blank" rel="noopener">Download Resume ↓</a>
+            <a href="#contact" class="btn-secondary">Start a Conversation →</a>
+            <a href="#experience" class="btn-secondary">Explore Work</a>
+          </div>
+        </div>
+
+        <!-- Engineering Dossier Summary -->
+        <aside class="dossier-card" aria-label="Engineering Highlights">
+          <div class="dossier-header">
+            <span>System Dossier</span>
+            <span>IND // 2026</span>
+          </div>
+          <div class="metric-list">
+            <div class="metric-item">
+              <span class="metric-label">Core Focus</span>
+              <span class="metric-value">Backend &amp; Voice AI</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Voice AI Latency (TTFA)</span>
+              <span class="metric-value highlight">~350ms – 500ms</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Primary Stack</span>
+              <span class="metric-value">Python · Django · GCP</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Vector &amp; Data Stores</span>
+              <span class="metric-value">PostgreSQL · Milvus · Redis</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">Telephony Engines</span>
+              <span class="metric-value">Exotel · Plivo · Twilio</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 / EXPERIENCE -->
+    <section id="experience">
+      <div class="section-head">
+        <div class="section-index">01 / Experience</div>
+        <div class="section-title-wrap">
+          <h2>Production Engineering Ledger</h2>
+          <p>High-scale telephony engines, database optimization, and enterprise RAG systems.</p>
+        </div>
+      </div>
+
+      <div class="exp-ledger">
+        <!-- QWR -->
+        <article class="exp-row">
+          <div class="exp-meta">
+            <span class="exp-period">Jul 2026 — Present</span>
+            <h3 class="exp-company">QWR</h3>
+            <span class="exp-role">Software Engineer</span>
+            <div class="exp-stack">
+              <span class="tag-mono">Flutter</span>
+              <span class="tag-mono">Python</span>
+              <span class="tag-mono">Django Channels</span>
+              <span class="tag-mono">Gemini Live API</span>
+            </div>
+          </div>
+          <ul class="exp-bullets">
+            <li><strong>Humbl AI Voice Assistant:</strong> Building QWR's AI voice assistant mobile app in Flutter, delivering natural, low-latency conversational audio experiences.</li>
+            <li><strong>QWR Glasses Hardware Integration:</strong> Integrating Humbl with proprietary wearable smart glasses hardware to bring low-latency voice assistance directly to users.</li>
+          </ul>
+        </article>
+
+        <!-- JAXL -->
+        <article class="exp-row">
+          <div class="exp-meta">
+            <span class="exp-period">Aug 2024 — Jun 2026</span>
+            <h3 class="exp-company">JAXL</h3>
+            <span class="exp-role">Software Engineer</span>
+            <div class="exp-stack">
+              <span class="tag-mono">Python</span>
+              <span class="tag-mono">Django</span>
+              <span class="tag-mono">PostgreSQL</span>
+              <span class="tag-mono">Plivo / Twilio</span>
+            </div>
+          </div>
+          <ul class="exp-bullets">
+            <li><strong>High-Scale Call Campaign Engine:</strong> Architected a modular campaign engine supporting Manual, IVR, and AI-driven conversational calling with decoupled agent execution.</li>
+            <li><strong>PostgreSQL Index Bloat Resolution:</strong> Investigated and resolved severe index bloat on the <code>latest_activity</code> datetime field, redesigning the write/update strategy to restore query throughput.</li>
+            <li><strong>Cloud Telephony Pipelines:</strong> Integrated Plivo for bidirectional outbound/inbound calling and Twilio for voice verification and OTP-based SMS authentication.</li>
+            <li><strong>Full-Text Call Tagging:</strong> Built custom call annotation and full-text search indexing, significantly reducing average call retrieval time for agents.</li>
+            <li><strong>Shopify Integration:</strong> Engineered end-to-end OAuth flow, store selection, and cryptographic HMAC webhook validation.</li>
+          </ul>
+        </article>
+
+        <!-- Infosys -->
+        <article class="exp-row">
+          <div class="exp-meta">
+            <span class="exp-period">Aug 2022 — Aug 2024</span>
+            <h3 class="exp-company">Infosys</h3>
+            <span class="exp-role">Software Engineer</span>
+            <div class="exp-stack">
+              <span class="tag-mono">Python</span>
+              <span class="tag-mono">Flask</span>
+              <span class="tag-mono">Milvus</span>
+              <span class="tag-mono">RAG</span>
+              <span class="tag-mono">Angular</span>
+              <span class="tag-mono">GCP</span>
+            </div>
+          </div>
+          <ul class="exp-bullets">
+            <li><strong>Vector Search &amp; RAG API:</strong> Developed a production Retrieval-Augmented Generation API using Flask and <strong>Milvus</strong> vector database for low-latency semantic chunk retrieval.</li>
+            <li><strong>LLM Dataset &amp; Pipeline Engineering:</strong> Led dataset curation, prompt orchestration, and evaluation workflows for enterprise Large Language Model deployments.</li>
+            <li><strong>Smart City Platform:</strong> Served as core Angular developer for an interactive Smart City telemetry and visualization demonstration platform.</li>
+            <li><strong>Cloud Infrastructure:</strong> Deployed and scaled containerized backend services across Google Cloud Platform (GCP).</li>
+          </ul>
+        </article>
+
+        <!-- Jaxl Intern -->
+        <article class="exp-row">
+          <div class="exp-meta">
+            <span class="exp-period">Apr 2022 — Jul 2022</span>
+            <h3 class="exp-company">Jaxl Innovations</h3>
+            <span class="exp-role">Software Engineer Intern</span>
+            <div class="exp-stack">
+              <span class="tag-mono">Python</span>
+              <span class="tag-mono">Django</span>
+              <span class="tag-mono">Apple Pay</span>
+            </div>
+          </div>
+          <ul class="exp-bullets">
+            <li><strong>Payment Gateway Integration:</strong> Integrated Apple Pay payment workflows into the core backend service.</li>
+            <li><strong>REST API &amp; Admin Tooling:</strong> Built RESTful endpoints to streamline client data sync and customized Django Admin interfaces for rapid operational visibility.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 / PROJECTS -->
+    <section id="projects">
+      <div class="section-head">
+        <div class="section-index">02 / Systems</div>
+        <div class="section-title-wrap">
+          <h2>Featured Architecture &amp; Builds</h2>
+          <p>From sub-500ms multimodal voice agents to autonomous ROS warehouse robotics.</p>
+        </div>
+      </div>
+
+      <!-- Flagship Case Study: QWR AI Voice Bot -->
+      <article class="flagship-project">
+        <span class="flagship-badge">Flagship Architecture · Real-Time Voice AI</span>
+        <div class="flagship-grid">
+          <div>
+            <h3 class="flagship-title">QWR AI Voice Bot</h3>
+            <p class="flagship-desc">
+              Architected a production-grade, ultra-low latency (<strong>~350ms – 500ms TTFA</strong>) conversational voice agent by decoupling the telephony stream layer from the multimodal inference engine.
+            </p>
+            <ul class="exp-bullets" style="margin-bottom: 22px;">
+              <li><strong>Bidirectional Audio Streaming:</strong> Bridged Exotel WebSockets with Gemini’s native multimodal Live API for natural barge-in (interruption handling) and emotional resonance.</li>
+              <li><strong>Async Tool Execution:</strong> Implemented proactive caller identity extraction via non-blocking LLM function calling and automated post-call intelligence summaries delivered via Telegram Bot.</li>
+            </ul>
+            <div class="exp-stack">
+              <span class="tag-mono">Django Channels</span>
+              <span class="tag-mono">Gemini Live API</span>
+              <span class="tag-mono">Exotel WebSockets</span>
+              <span class="tag-mono">PostgreSQL / Supabase</span>
+              <span class="tag-mono">Telegram API</span>
+            </div>
+          </div>
+
+          <!-- Visual System Flow -->
+          <div class="arch-diagram" aria-label="QWR AI Voice Bot Architecture Diagram">
+            <div class="arch-diagram-title">
+              <span>Signal Flow</span>
+              <span>TTFA: ~350ms</span>
+            </div>
+            <div class="arch-nodes">
+              <div class="arch-node">
+                <span>01. Exotel Telephony</span>
+                <span>SIP / PCM Stream</span>
+              </div>
+              <div class="arch-connector">↕ Bidirectional WebSockets</div>
+              <div class="arch-node core">
+                <span>02. Django Channels Worker</span>
+                <span>Async Audio Router</span>
+              </div>
+              <div class="arch-connector">↕ Native Multimodal Stream + Barge-In</div>
+              <div class="arch-node">
+                <span>03. Gemini Live API</span>
+                <span>Voice + Function Calling</span>
+              </div>
+              <div class="arch-connector">↓ Post-Call Webhook</div>
+              <div class="arch-node">
+                <span>04. Supabase + Telegram Bot</span>
+                <span>Identity &amp; Call Summary</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Secondary Robotics & Embedded Projects -->
+      <div class="projects-subgrid">
+        <article class="project-card">
+          <div>
+            <span class="flagship-badge" style="background: var(--accent-sage-soft); color: var(--accent-sage);">e-Yantra Robotics (EYRC)</span>
+            <h3>Vargi-Bot Warehouse Automation</h3>
+            <p>
+              Built a 3D dynamic warehouse simulation in Gazebo with a 4-member team. Engineered a robotic arm sorting pipeline using ROS Manipulation and OpenCV perception to classify packages by medical priority, syncing live telemetry via MQTT to Google Sheets and an AJAX dashboard.
+            </p>
+          </div>
+          <div class="exp-stack">
+            <span class="tag-mono">ROS</span>
+            <span class="tag-mono">Python</span>
+            <span class="tag-mono">OpenCV</span>
+            <span class="tag-mono">MQTT</span>
+            <span class="tag-mono">Gazebo</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <span class="flagship-badge" style="background: var(--bg-subtle); color: var(--ink-secondary);">Embedded Systems</span>
+            <h3>Construct-o-Bot</h3>
+            <p>
+              Designed and fabricated a 2-wheeled autonomous robot around the ATmega2560 microcontroller. Implemented path planning, wall-following, white-line navigation, and robotic pick-and-place routines alongside a custom-etched power distribution PCB.
+            </p>
+          </div>
+          <div class="exp-stack">
+            <span class="tag-mono">Embedded C</span>
+            <span class="tag-mono">ATmega2560</span>
+            <span class="tag-mono">V-Rep</span>
+            <span class="tag-mono">Custom PCB</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 / TECHNICAL SKILLS -->
+    <section id="skills">
+      <div class="section-head">
+        <div class="section-index">03 / Stack</div>
+        <div class="section-title-wrap">
+          <h2>Technical Capabilities</h2>
+          <p>Tools and runtimes used in production environments.</p>
+        </div>
+      </div>
+
+      <div class="skills-table">
+        <div class="skill-col">
+          <div class="skill-col-title">Languages &amp; Core</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">C / C++</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">HTML / CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-col">
+          <div class="skill-col-title">Frameworks &amp; Data Stores</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Django &amp; DRF</span>
+            <span class="skill-pill">Django Channels</span>
+            <span class="skill-pill">Flask</span>
+            <span class="skill-pill">PostgreSQL</span>
+            <span class="skill-pill">Milvus (Vector DB)</span>
+            <span class="skill-pill">Redis</span>
+            <span class="skill-pill">Supabase</span>
+            <span class="skill-pill">MongoDB</span>
+            <span class="skill-pill">Angular</span>
+          </div>
+        </div>
+
+        <div class="skill-col">
+          <div class="skill-col-title">Cloud, AI &amp; Telephony</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Google Cloud (GCP)</span>
+            <span class="skill-pill">AWS &amp; SageMaker</span>
+            <span class="skill-pill">Gemini Live / LLMs</span>
+            <span class="skill-pill">WebSockets</span>
+            <span class="skill-pill">Exotel / Plivo / Twilio</span>
+            <span class="skill-pill">MQTT &amp; ROS</span>
+            <span class="skill-pill">OpenCV</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / EDUCATION -->
+    <section id="education" style="border-bottom: none;">
+      <div class="section-head">
+        <div class="section-index">04 / Academic</div>
+        <div class="section-title-wrap">
+          <h2>Education</h2>
+        </div>
+      </div>
+
+      <div class="edu-banner">
+        <div>
+          <h3 class="edu-degree">B.Tech in Electronics &amp; Communication Engineering</h3>
+          <p class="edu-school">Institute of Engineering and Technology (IET), Lucknow</p>
+        </div>
+        <div class="edu-stats">
+          <div>Aug 2018 — May 2022</div>
+          <div style="color: var(--accent-terracotta); font-weight: 600; margin-top: 4px;">GPA: 8.0 / 10.0</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-box">
+        <div>
+          <div class="section-index" style="margin-bottom: 12px;">05 / Initiate Handshake</div>
+          <h2 class="footer-headline">Let’s build something resilient.</h2>
+          <button class="email-copy-btn" onclick="copyEmail()" id="emailBtn" title="Click to copy email">
+            <span>prashant070800@gmail.com</span>
+            <span id="copyStatus" style="color: var(--accent-terracotta); font-size: 0.78rem;">[Copy]</span>
+          </button>
+        </div>
+
+        <div class="social-row">
+          <a href="/resume.pdf" target="_blank" rel="noopener" class="social-link" style="border-color: var(--accent-terracotta); color: var(--accent-terracotta); font-weight: 600;">Resume PDF ↓</a>
+          <a href="mailto:prashant070800@gmail.com" class="social-link">Email ↗</a>
+          <a href="https://www.linkedin.com/in/prashant0607" target="_blank" rel="noopener" class="social-link">LinkedIn ↗</a>
+          <a href="https://github.com/prashant070800" target="_blank" rel="noopener" class="social-link">GitHub ↗</a>
+          <a href="https://x.com/prashant070800" target="_blank" rel="noopener" class="social-link">X ↗</a>
+          <a href="https://www.youtube.com/@PrashantSingh-jy6zp" target="_blank" rel="noopener" class="social-link">YouTube ↗</a>
+          <a href="https://www.instagram.com/prashant010798/" target="_blank" rel="noopener" class="social-link">Instagram ↗</a>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <span>© 2026 Prashant Singh — Designed with human craft.</span>
+        <span>hellops.in/v2</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyEmail() {
+      const email = "prashant070800@gmail.com";
+      navigator.clipboard.writeText(email).then(() => {
+        const status = document.getElementById("copyStatus");
+        status.textContent = "[Copied ✓]";
+        status.style.color = "#235347";
+        setTimeout(() => {
+          status.textContent = "[Copy]";
+          status.style.color = "#C84B31";
+        }, 2200);
+      });
+    }
+  </script>
+</body>
+</html>

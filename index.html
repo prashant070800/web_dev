@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="Prashant Singh | Software Engineer">
     <meta name="twitter:description" content="Voice AI · Backends · Realtime systems">
     <meta name="twitter:image" content="https://hellops.in/images/prashant.jpg">
-    <meta name="theme-color" content="#0b0f14">
+    <meta name="theme-color" content="#0c0d12">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -40,7 +40,10 @@
             "knowsAbout": ["Voice AI", "Python", "Django", "Flutter", "Backend engineering", "Realtime systems"],
             "sameAs": [
                 "https://www.linkedin.com/in/prashant0607",
-                "https://github.com/prashant070800"
+                "https://github.com/prashant070800",
+                "https://x.com/prashant070800",
+                "https://www.youtube.com/@PrashantSingh-jy6zp",
+                "https://www.instagram.com/prashant010798/"
             ]
         }
     }
@@ -48,10 +51,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-        integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -61,7 +64,10 @@
 
     <header class="site-header" id="top">
         <div class="container nav">
-            <a href="#top" class="logo">~/prashant<span class="cursor">_</span></a>
+            <a href="#top" class="logo">
+                <span class="logo-mark">PS</span>
+                <span class="logo-name">Prashant Singh</span>
+            </a>
             <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
                 <span></span><span></span><span></span>
             </button>
@@ -71,6 +77,7 @@
                 <a href="#skills" class="nav-link">Skills</a>
                 <a href="#education" class="nav-link">Education</a>
                 <a href="#contact" class="nav-link">Contact</a>
+                <a href="/v2/" class="nav-link" style="color: var(--accent); font-weight: 600;">v2 (Editorial) ↗</a>
                 <a href="resume.pdf" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Resume <i
                         class="fas fa-arrow-down"></i></a>
             </nav>
@@ -82,7 +89,10 @@
         <section class="hero">
             <div class="container hero-grid">
                 <div class="hero-text">
-                    <p class="prompt"><span class="prompt-sign">&gt;</span> Software Engineer @ QWR</p>
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        <span>Building Humbl Voice AI @ QWR</span>
+                    </div>
                     <h1 class="hero-name">Prashant Singh</h1>
                     <p class="hero-tagline">Voice AI <span>·</span> Backends <span>·</span> Realtime systems</p>
                     <p class="hero-pitch">
@@ -98,19 +108,39 @@
                 </div>
 
                 <div class="hero-card">
-                    <div class="card-bar">
-                        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                        <span class="card-title">whoami.py</span>
+                    <div class="profile-header">
+                        <div class="avatar-wrap">
+                            <img src="images/prashant.jpg" alt="Portrait of Prashant Singh" class="avatar" width="80"
+                                height="80">
+                            <span class="avatar-badge" title="Active"></span>
+                        </div>
+                        <div class="profile-meta">
+                            <h3 class="profile-name">Prashant Singh</h3>
+                            <p class="profile-role">Software Engineer</p>
+                            <p class="profile-company">Question What's Real (QWR)</p>
+                        </div>
                     </div>
-                    <div class="card-body">
-                        <img src="images/prashant.jpg" alt="Portrait of Prashant Singh" class="avatar" width="150"
-                            height="150">
-                        <pre class="code"><code><span class="k">engineer</span> = {
-  <span class="s">"role"</span>: <span class="s">"Software Engineer"</span>,
-  <span class="s">"company"</span>: <span class="s">"Question What's Real (QWR)"</span>,
-  <span class="s">"now"</span>:  <span class="s">"Building Humbl voice AI"</span>,
-  <span class="s">"stack"</span>: [<span class="s">"Python"</span>, <span class="s">"Django"</span>, <span class="s">"Flutter"</span>],
-}</code></pre>
+                    <div class="profile-details">
+                        <div class="profile-row">
+                            <span class="row-label">Current Focus</span>
+                            <span class="row-value">Building Humbl Voice AI</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="row-label">Hardware Integration</span>
+                            <span class="row-value">QWR Glasses (Wearables)</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="row-label">Core Specialization</span>
+                            <span class="row-value">Realtime Audio · WebSockets · Low Latency</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="row-label">Primary Stack</span>
+                            <span class="row-value">Python · Django · Flutter · WebSockets</span>
+                        </div>
+                        <div class="profile-row">
+                            <span class="row-label">Audio Latency Benchmark</span>
+                            <span class="row-value highlight">~350ms TTFA</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -130,7 +160,10 @@
         <!-- Experience -->
         <section id="experience" class="section">
             <div class="container">
-                <h2 class="section-title"><span class="num">01.</span> Experience</h2>
+                <div class="section-heading">
+                    <span class="section-tag">Career Path</span>
+                    <h2 class="section-title">Work Experience</h2>
+                </div>
 
                 <ol class="timeline">
                     <li class="role reveal">
@@ -214,7 +247,6 @@
                                     unit tests.</li>
                                 <li>Handled Apple in-app subscription lifecycle notifications (renew, expire, cancel,
                                     subscribe) server-side.</li>
-                                <li>Extended Django Admin with custom filters, search, and relational views.</li>
                             </ul>
                         </div>
                     </li>
@@ -225,14 +257,17 @@
         <!-- Projects -->
         <section id="projects" class="section">
             <div class="container">
-                <h2 class="section-title"><span class="num">02.</span> Projects</h2>
+                <div class="section-heading">
+                    <span class="section-tag">Featured Work</span>
+                    <h2 class="section-title">Selected Projects</h2>
+                </div>
 
                 <article class="project project-featured reveal">
                     <div class="project-media">
                         <img src="images/qwr_voice_bot.png" alt="QWR AI Voice Bot architecture" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <p class="project-kicker">Featured project</p>
+                        <p class="project-kicker">Featured system</p>
                         <h3 class="project-title">QWR AI Voice Bot</h3>
                         <ul class="project-points">
                             <li>Production AI voice agent with <strong>~350–500ms time to first audio</strong>,
@@ -290,7 +325,10 @@
         <!-- Skills -->
         <section id="skills" class="section">
             <div class="container">
-                <h2 class="section-title"><span class="num">03.</span> Skills</h2>
+                <div class="section-heading">
+                    <span class="section-tag">Capabilities</span>
+                    <h2 class="section-title">Technical Expertise</h2>
+                </div>
                 <div class="skills-grid">
                     <div class="skill-group reveal">
                         <h3>Languages</h3>
@@ -328,7 +366,10 @@
         <!-- Education -->
         <section id="education" class="section">
             <div class="container">
-                <h2 class="section-title"><span class="num">04.</span> Education</h2>
+                <div class="section-heading">
+                    <span class="section-tag">Foundation</span>
+                    <h2 class="section-title">Education</h2>
+                </div>
                 <div class="education reveal">
                     <i class="fas fa-graduation-cap"></i>
                     <div>
@@ -342,7 +383,10 @@
         <!-- Contact -->
         <section id="contact" class="section contact">
             <div class="container contact-inner reveal">
-                <h2 class="section-title"><span class="num">05.</span> Contact</h2>
+                <div class="section-heading">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2 class="section-title">Let's Connect</h2>
+                </div>
                 <p class="contact-headline">What's next? Something big, I hope, and I can't wait.</p>
                 <p class="contact-lead">I'm genuinely itching to take on the next hard problem. Voice agents that
                     feel human, backends that hold up under real traffic, realtime systems where every millisecond
@@ -358,6 +402,12 @@
                             aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
                     <li><a href="https://github.com/prashant070800" target="_blank" rel="noopener"
                             aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                    <li><a href="https://x.com/prashant070800" target="_blank" rel="noopener"
+                            aria-label="X (formerly Twitter)"><i class="fab fa-x-twitter"></i></a></li>
+                    <li><a href="https://www.youtube.com/@PrashantSingh-jy6zp" target="_blank" rel="noopener"
+                            aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                    <li><a href="https://www.instagram.com/prashant010798/" target="_blank" rel="noopener"
+                            aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
                     <li><a href="mailto:prashant070800@gmail.com" aria-label="Email"><i
                                 class="fas fa-envelope"></i></a></li>
                     <li><a href="resume.pdf" target="_blank" rel="noopener" aria-label="Resume"><i
