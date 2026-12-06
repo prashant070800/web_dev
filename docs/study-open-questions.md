@@ -9,12 +9,6 @@ The site is public, so leave out client names, internal endpoints, keys, and any
 
 ## QWR AI Voice Bot (`_projects/qwr-voice-bot.md`)
 
-- **VB-1** How did the bot know about QWR: everything in the system prompt, or documents / RAG?
-- **VB-2** How did you measure ~350–500ms time to first audio (logs, timestamps, test calls)?
-- **VB-3** Audio formats: what Exotel sends (format, sample rate), what you sent to Gemini, what Gemini sent back.
-- **VB-4** What did you use to convert audio (`audioop`, numpy, scipy, …)? Chunk size or send interval?
-- **VB-5** Barge-in: did you handle the caller interrupting? If so, how (Gemini's voice detection, clearing Exotel's buffer)?
-- **VB-6** Were caller identity extraction (function calling) and the Telegram post-call summary part of the assignment, or extras?
 - **VB-7** Why Django Channels for this?
 - **VB-8** What would you change to take it from POC to production?
 - **VB-9** Your portfolio and resume call it "production". Reword them to match the POC framing? (yes / no)
@@ -49,4 +43,9 @@ The site is public, so leave out client names, internal endpoints, keys, and any
 
 ## Answered
 
-(none yet)
+- **VB-1** System instruction only; no documents or RAG.
+- **VB-2** Measured per turn in code (`latency_ms`: turn start to first Gemini audio chunk); server-side only, and the ~350–500ms range is an unverified average (confirm how many test calls).
+- **VB-3** Exotel 8 kHz; Gemini input 16 kHz, output 24 kHz (sample format still unconfirmed).
+- **VB-4** `audioop.ratecv`; Exotel frames forwarded as received, replies sent as 20ms (320-byte) frames (from the repo).
+- **VB-5** Gemini `interrupted` event: flush queued audio and send Exotel `clear` (from the repo).
+- **VB-6** Both were in the assignment rubric; Telegram replaced the suggested email/SMS (from the repo).
