@@ -624,6 +624,75 @@
       margin-bottom: 18px;
     }
 
+    /* Compact row card for smaller client / web projects */
+    .project-compact {
+      margin-top: 24px;
+      padding: 24px 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      transition: border-color 0.2s ease;
+    }
+
+    .project-compact:hover {
+      border-color: var(--border-strong);
+    }
+
+    .project-compact-body {
+      min-width: 0;
+    }
+
+    .project-compact h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .project-compact h3 a:hover {
+      color: var(--accent-terracotta);
+    }
+
+    .project-compact p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 64ch;
+      margin-bottom: 12px;
+    }
+
+    .project-compact code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--bg-surface);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--ink-primary);
+    }
+
+    .project-compact-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 9px 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      background: var(--bg-paper);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .project-compact-link:hover {
+      border-color: var(--accent-terracotta);
+      color: var(--accent-terracotta);
+      background: var(--accent-terracotta-soft);
+    }
+
     /* ─── 03 / TECHNICAL SKILLS MATRIX ─── */
     .skills-table {
       display: grid;
@@ -789,6 +858,11 @@
       .projects-subgrid,
       .skills-table {
         grid-template-columns: 1fr;
+      }
+      .project-compact {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
       }
       .skill-col {
         border-right: none;
@@ -1069,6 +1143,24 @@
           </div>
         </article>
       </div>
+
+      <!-- Small Web & SEO Project -->
+      <article class="project-compact">
+        <div class="project-compact-body">
+          <span class="flagship-badge" style="background: var(--bg-subtle); color: var(--ink-secondary); margin-bottom: 10px;">Small Project · Web &amp; SEO</span>
+          <h3><a href="https://splgengineers.com/" target="_blank" rel="noopener">SPLG Engineers ↗</a></h3>
+          <p>
+            Website for a Mumbai-based marine &amp; hydraulic engineering firm — set up search indexing, technical SEO, Open Graph &amp; geo metadata, and JSON-LD structured data (<code>LocalBusiness</code> &amp; <code>FAQPage</code> schema).
+          </p>
+          <div class="exp-stack">
+            <span class="tag-mono">Technical SEO</span>
+            <span class="tag-mono">JSON-LD Schema</span>
+            <span class="tag-mono">Search Indexing</span>
+            <span class="tag-mono">Web</span>
+          </div>
+        </div>
+        <a href="https://splgengineers.com/" target="_blank" rel="noopener" class="project-compact-link">Visit site ↗</a>
+      </article>
     </section>
 
     <!-- 03 / TECHNICAL SKILLS -->
