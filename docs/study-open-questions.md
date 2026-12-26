@@ -15,13 +15,10 @@ The site is public, so leave out client names, internal endpoints, keys, and any
 
 ## Vargi-Bot (`_projects/vargi-bot.md`)
 
-- **VG-1** What exactly was the competition task, and which part of it did you own on the 4-person team?
+- **VG-1** (competition result still needed; see answered)
 - **VG-2** How did the team do (rank, stage reached)?
-- **VG-3** How did OpenCV tell a package's priority (color, QR code, …)?
-- **VG-4** How did orders arrive, and what made a package "high priority"?
-- **VG-5** Which ROS pieces did you use: topics, services, actions? MoveIt?
+- **VG-4** How did orders arrive? (There is no priority; sort is by colour only.)
 - **VG-6** How were the MQTT topics structured?
-- **VG-7** Why MQTT + Google Apps Script instead of a custom backend (was it required by the task)?
 - **VG-8** Hardest problem you hit, and how you solved it.
 
 ## Construct o Bot (`_projects/construct-o-bot.md`)
@@ -49,3 +46,8 @@ The site is public, so leave out client names, internal endpoints, keys, and any
 - **VB-4** `audioop.ratecv`; Exotel frames forwarded as received, replies sent as 20ms (320-byte) frames (from the repo).
 - **VB-5** Gemini `interrupted` event: flush queued audio and send Exotel `clear` (from the repo).
 - **VB-6** Both were in the assignment rubric; Telegram replaced the suggested email/SMS (from the repo).
+- **VG-3** Colour comes from QR codes on the packages, decoded with pyzbar after OpenCV crops the shelf into a 4x3 grid (from the repo).
+- **VG-5** Topics (camera, colour array), services (gripper, conveyor power), actions (MoveIt execute, Task 1 IoT bridge); saved trajectories replayed from YAML (from the repo).
+- **Priority** There is no medical priority; the sort is by colour. The portfolio and resume still say "medical priority" and need rewording.
+- **VG-1** Almost all implementation by me, one teammate helping; remote, on my laptop, coordinated over Google Meet.
+- **VG-7** MQTT was required by the problem statement; used a free open-source public broker (confirm which; the repo opens HiveMQ's web client). Apps Script requirement still to confirm.
